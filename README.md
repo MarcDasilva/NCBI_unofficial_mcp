@@ -2,7 +2,7 @@
 
 A **FastMCP** (Python) MCP server that exposes the [NCBI Datasets v2 REST API](https://www.ncbi.nlm.nih.gov/datasets/docs/v2/) as tools and resources — genomes, genes, taxonomy, and assemblies. Suitable for local use (stdio) or hosted deployment (HTTP).
 
-**This project is a modification and import of the previous TypeScript NCBI Datasets MCP server**, reimplemented in Python with FastMCP and the stable NCBI Datasets v2 API.
+**This project is a modification and import of the previous TypeScript NCBI Datasets MCP server**, reimplemented in Python with FastMCP and the stable NCBI Datasets v2 API. Original implementation: [Augmented-Nature/NCBI-Datasets-MCP-Server](https://github.com/Augmented-Nature/NCBI-Datasets-MCP-Server) (developed by [Augmented Nature](https://augmentednature.ai)).
 
 ## Features
 
