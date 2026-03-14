@@ -34,15 +34,15 @@ Copy `.env.example` to `.env` and set as needed:
 
 ## Running the server
 
-### Stdio (default) — for Claude Desktop / local MCP clients
+### Stdio (default) — for Cursor, Claude Desktop, or other MCP clients
 
 ```bash
 ncbi-datasets-mcp
-# or
-python -m ncbi_datasets_mcp
+# or (from project dir after pip install -e .)
+python -m unofficial_ncbi_mcp
 ```
 
-Configure your MCP client to run this command (e.g. `python -m ncbi_datasets_mcp` or `ncbi-datasets-mcp`) with optional `env` for `NCBI_API_KEY`.
+Configure your MCP client to run this command; use optional `env.NCBI_API_KEY` for higher NCBI rate limits.
 
 ### HTTP — for remote hosting
 
@@ -91,41 +91,41 @@ The MCP endpoint is at `http://<host>:<port>/mcp`. Point your MCP client at this
 | `ncbi://assembly/{assembly_accession}` | Assembly metadata and statistics. |
 | `ncbi://search/genome/{query}` | Search genome assemblies by query. |
 
-## Example: MCP client config (stdio)
+## Incorporate into your agent workflow
+
+You don’t run the server yourself for normal agent use — your MCP client starts it when needed.
+
+### Cursor
+
+1. **Install once** (in this project):  
+   `cd /path/to/NCBI-Datasets-MCP-Server && pip install -e .`
+
+2. **Add to MCP config** — in Cursor: **Settings → MCP** (or edit `~/.cursor/mcp.json`):
 
 ```json
 {
   "mcpServers": {
     "ncbi-datasets": {
-      "command": "python",
-      "args": ["-m", "ncbi_datasets_mcp"],
+      "command": "ncbi-datasets-mcp",
+      "args": [],
       "cwd": "/path/to/NCBI-Datasets-MCP-Server",
-      "env": {
-        "NCBI_API_KEY": "your_api_key_here"
-      }
+      "env": { "NCBI_API_KEY": "your_key_here" }
     }
   }
 }
 ```
 
-If you installed the package into a virtualenv:
+3. **Restart Cursor** (or reload the window). Your agent can then use tools like `search_genomes`, `get_gene_info`, `search_taxonomy`, etc.
 
-```json
-{
-  "mcpServers": {
-    "ncbi-datasets": {
-      "command": "/path/to/venv/bin/ncbi-datasets-mcp",
-      "env": {
-        "NCBI_API_KEY": "your_api_key_here"
-      }
-    }
-  }
-}
-```
+### Other MCP clients (Claude Desktop, etc.)
 
-## Example: HTTP (remote)
+Use the same idea: add an MCP server entry that runs `ncbi-datasets-mcp` (or `python -m unofficial_ncbi_mcp` with `cwd` set). Optional: set `env.NCBI_API_KEY` for higher NCBI rate limits.
 
-Set `MCP_TRANSPORT=http`, then in your MCP client use the server URL, e.g. `http://localhost:8000/mcp` (or your deployed host and port).
+### HTTP (optional)
+
+To run the server as a long-lived HTTP process (e.g. for remote clients):  
+`MCP_TRANSPORT=http MCP_HOST=0.0.0.0 MCP_PORT=8000 ncbi-datasets-mcp`  
+Then point your client at `http://<host>:8000/mcp`.
 
 ## API rate limits
 
